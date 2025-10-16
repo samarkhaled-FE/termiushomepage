@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0e27] text-gray-100;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .animated-hero-bg {
+    background: radial-gradient( at 10% 20%, rgba(71,151,248,0.08), transparent 10% ),
+                radial-gradient( at 90% 80%, rgba(39,183,182,0.06), transparent 10% ),
+                radial-gradient( at 70% 30%, rgba(17,24,39,0.5), transparent 20% );
+    animation: hero-bg-move 18s linear infinite;
+  }
+
+  @keyframes hero-bg-move {
+    0% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+    50% { background-position: 10% 20%, 90% 80%, 40% 40%; }
+    100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  }
+
+  /* Modern Dark UI glow card styles (from user's requested CSS) */
+  .glow-card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* fill viewport so the card is perfectly centered */
+    padding: 2.5rem;
+    background-color: #050B19; /* body-level dark navy */
+  }
+
+  .glow-card {
+    width: 100%;
+    max-width: 980px;
+    padding: 80px 40px;
+    border-radius: 24px;
+    /* subtle vertical gradient for depth */
+    background: linear-gradient(180deg, #0f1622 0%, #0b1119 100%);
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-align: center;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5),
+                0 20px 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.02);
+    overflow: hidden;
+  }
+
+  .glow-card::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    bottom: -6px;
+    left: -6px;
+    border-radius: 28px;
+    z-index: 1;
+    /* stronger outer haze to match screenshot */
+    box-shadow:
+      0 18px 120px rgba(6,34,80,0.6),
+      0 8px 60px rgba(41,173,202,0.18),
+      inset 0 1px 6px rgba(255,255,255,0.02);
+    pointer-events: none;
+  }
+
+  /* thin neon top line (inner) */
+  .glow-card::after {
+    /* thin continuous neon bar with sharp glow */
+    content: '';
+    position: absolute;
+    width: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 14px;
+    height: 4px; /* thinner line */
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(58,167,245,0.0) 0%, rgba(58,167,245,1) 25%, rgba(41,173,202,1) 75%, rgba(41,173,202,0.0) 100%);
+    /* sharp glow that follows the bar, stronger and focused */
+    box-shadow:
+      0 6px 30px rgba(41,173,202,0.48), /* main glow */
+      0 2px 10px rgba(58,167,245,0.2);  /* subtle blue fill */
+    pointer-events: none;
+  }
+
+  /* left and right semicircle glows (half-circle) */
+  .glow-left,
+  .glow-right {
+    position: absolute;
+    top: 32px; /* align higher like screenshot */
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+  }
+
+  .glow-left {
+    left: -90px;
+    background: radial-gradient(circle at 35% 50%, rgba(41,173,202,0.32), rgba(10,14,22,0));
+    box-shadow: 0 10px 40px rgba(6,34,80,0.45);
+  }
+
+  .glow-right {
+    right: -90px;
+    background: radial-gradient(circle at 65% 50%, rgba(41,173,202,0.32), rgba(10,14,22,0));
+    box-shadow: 0 10px 40px rgba(6,34,80,0.45);
+  }
+
+  /* dotted small pattern above the card */
+  .dotted-top {
+    max-width: 980px;
+    margin: 0 auto;
+    height: 44px;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 2px);
+    background-size: 10px 10px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+    opacity: 0.85;
+    margin-bottom: -22px; /* pull it over the card */
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .glow-card h1 {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    line-height: 1.05;
+    color: #e6e9ee;
+    text-shadow: 0 0 6px rgba(255,255,255,0.06);
+  }
+
+  .gradient-button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: linear-gradient(90deg, #3aa7f5 0%, #29ADCA 100%);
+    box-shadow: 0 10px 30px rgba(41,173,202,0.18);
+  }
+
+  .gradient-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(41,173,202,0.26);
+  }
+}
